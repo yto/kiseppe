@@ -1,3 +1,15 @@
+2026-12-27  Claude Code  <noreply at anthropic.com>
+
+	* chrome/content-script.js: access_api_params() で、ASIN が 40 を超えるときは
+	40 ずつに分けて API を呼び、books と series をまとめて返すようにした（本人の指示）。
+	API (0200_jd.cgi) が 2026-12-27 から1回に 40 冊までしか返さなくなったため。
+	分け方は split_api_params()。AI_ (価格情報) は直前の ASIN と同じ組に入れ、
+	COL_ (シリーズ) も別に 40 まで。40 以下のときは今までどおり1回だけ呼ぶ。
+	偽の fetch で、57冊が2回に分かれて57冊ぶん返ること、1冊は1回で同じ結果になることを確かめた。
+	amazon.co.jp の実ページでは、まだ確かめていない。
+
+	* CHANGES.md: 「未リリース」の項を足した。
+
 2026-11-15  Tatsuwo  <yto at example.com>
 
 	* chrome/manifest.json: 2.0.12 に。

@@ -1189,7 +1189,58 @@ function extract_price_and_point(e) {
     // <div class="_manga-store-shoveler_style_price-and-points-container__1GAeM"><span class="a-size-small _manga-store-shoveler_style_price__2BiWS"> ￥340 </span><span class="a-size-small _manga-store-shoveler_style_points__3-ajg"> 4pt (1%) </span></div>
 }
 
+// API (0200_jd.cgi) が1回に引く ASIN は 40 まで (2026-12 からサーバ側で 41 冊目以降を返さない)。
+// COL_ 付き (シリーズ) も別に 40 まで。多いときは分けて呼び、結果をまとめる
+const API_MAX_ASINS = 40;
+
 async function access_api_params(params) {
+    const chunks = split_api_params(params);
+    if (chunks.length <= 1) return access_api_params_once(params);
+    const merged = { result: {} };
+    let n_ok = 0;
+    let last_res = {};
+    for (const p of chunks) {
+        const res = await access_api_params_once(p);
+        last_res = res;
+        if (!res?.result) continue;
+        n_ok++;
+        for (const k of ['books', 'series']) {
+            if (res.result[k]) merged.result[k] = Object.assign(merged.result[k] || {}, res.result[k]);
+        }
+    }
+    return n_ok > 0 ? merged : last_res;
+}
+
+// "B0..,AI_..,COL_B0..,B0..," を、B0.. が API_MAX_ASINS 個、COL_ が API_MAX_ASINS 個を超えないように分ける。
+// AI_ (価格情報) は直前の B0.. と同じ組に入れる
+function split_api_params(params) {
+    const groups = [];
+    for (const t of String(params).split(',')) {
+        if (t === '') continue;
+        if (/^AI_/.test(t) && groups.length > 0 && /^B[0-9A-Z]{9}$/.test(groups[groups.length - 1][0])) {
+            groups[groups.length - 1].push(t);
+        } else {
+            groups.push([t]);
+        }
+    }
+    const chunks = [];
+    let cur = [], n_asin = 0, n_col = 0;
+    for (const g of groups) {
+        const is_asin = /^B[0-9A-Z]{9}$/.test(g[0]);
+        const is_col = /^COL_/.test(g[0]);
+        if ((is_asin && n_asin >= API_MAX_ASINS) || (is_col && n_col >= API_MAX_ASINS)) {
+            chunks.push(cur.join(','));
+            cur = []; n_asin = 0; n_col = 0;
+        }
+        cur.push(...g);
+        if (is_asin) n_asin++;
+        if (is_col) n_col++;
+    }
+    if (cur.length > 0) chunks.push(cur.join(','));
+    return chunks;
+}
+
+async function access_api_params_once(params) {
     let url = KS_JD_API + params;
     if (storage_items?.opt_user_id) url += `&uid=${storage_items.opt_user_id}`;
     console_log('kiseppe JD API URL: ' + url);
