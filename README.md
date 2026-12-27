@@ -31,6 +31,24 @@ Additionally, it displays discount information on Kindle search results, author 
   - Kindle セール情報サイト
   - キセッペではキンセリで整備しているデータを利用しています
   
+## ライセンスと API の利用について
+
+このリポジトリのコードは MIT ライセンスで公開しています（[LICENSE](LICENSE)）。
+コードの改造や再配布は、MIT ライセンスの範囲で自由に行えます。
+
+ただし、キセッペが呼び出しているキンセリの API（`https://www.listasin.net/api/` 以下）と、そこから返すデータは、MIT ライセンスの対象に含みません。
+この API は、キセッペ本体（Chrome ウェブストアと Firefox Add-ons で配布しているもの）とキンセリのサイトから使うためのものです。
+改造した拡張機能、ほかのアプリやスクリプトから API を呼び出すことは認めていません。
+Amazon の API から得たデータを再配信しているとみなされるおそれがあるためです。
+キセッペ本体以外からの呼び出しは、予告なく止めることがあります。
+
+改造して使う場合は、API を呼び出す部分を取り除くか、ご自身で用意したデータに差し替えてください。
+
+The source code in this repository is released under the MIT License.
+However, the Kinseli API (`https://www.listasin.net/api/`) called by Kiseppe, and the data it returns, are not covered by the MIT License.
+The API is provided only for the official Kiseppe extension (distributed via the Chrome Web Store and Firefox Add-ons) and the Kinseli website.
+Calling the API from modified extensions, other apps, or scripts is not permitted, and such access may be blocked without notice.
+
 ## 作者
 
 [yto](https://x.com/yto)
