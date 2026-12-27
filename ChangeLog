@@ -1,5 +1,11 @@
 2026-12-27  Claude Code  <noreply at anthropic.com>
 
+	* chrome/options.html: 「キセッペご意見箱」へのリンクを、X の @kinselist へのリンクに変えた（本人の指示）。
+	ご意見箱 (yapi.ta2o.net/kndlsl/kiseppe/postamessage.html) はフォームをやめて X への案内に差し替えた。
+	前の版の設定画面からのリンクは、その案内のページに着く。
+
+	* CHANGES.md: 未リリースの項に足した。
+
 	* chrome/manifest.json: name を「Kiseppe - Price Chart for Amazon Japan Kindle」から
 	「Kiseppe - Kindle Price Chart」に変えた（本人の指示）。名前から「Amazon」を外して目立たないようにするため。
 	Firefox Add-ons の掲載名と同じにした。description はそのまま（何をするかと、www.amazon.co.jp だけで動くことの説明）。

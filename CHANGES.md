@@ -1,6 +1,7 @@
 # Release notes
 
 ## 未リリース
+- change: 設定画面の「キセッペご意見箱」へのリンクを、X の @kinselist へのリンクに変えた（ご意見箱は終了）
 - change: 拡張機能の名前を「Kiseppe - Price Chart for Amazon Japan Kindle」から「Kiseppe - Kindle Price Chart」に変えた（Firefox Add-ons の掲載名と同じ）
 - change: API に問い合わせる作品数が多いページ（ほしい物リスト・検索結果・ランキングなど）では、40冊ずつに分けて問い合わせるようにした（API が1回に40冊までしか返さなくなったため）
 
