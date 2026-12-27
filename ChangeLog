@@ -1,5 +1,12 @@
 2026-12-27  Claude Code  <noreply at anthropic.com>
 
+	* chrome/manifest.json: name を「Kiseppe - Price Chart for Amazon Japan Kindle」から
+	「Kiseppe - Kindle Price Chart」に変えた（本人の指示）。名前から「Amazon」を外して目立たないようにするため。
+	Firefox Add-ons の掲載名と同じにした。description はそのまま（何をするかと、www.amazon.co.jp だけで動くことの説明）。
+	README の Chrome ウェブストアへのリンクの文字は、ストアの名前が変わってから直す。
+
+	* CHANGES.md: 未リリースの項に足した。
+
 	* chrome/content-script.js: access_api_params() で、ASIN が 40 を超えるときは
 	40 ずつに分けて API を呼び、books と series をまとめて返すようにした（本人の指示）。
 	API (0200_jd.cgi) が 2026-12-27 から1回に 40 冊までしか返さなくなったため。
